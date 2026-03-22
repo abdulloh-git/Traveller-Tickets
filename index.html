@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Traveller Tickets — Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Traveller Tickets</h1>
+    <nav aria-label="Primary">
+      <button id="viewSearch" class="navbtn" aria-pressed="true">Search</button>
+      <button id="viewCart" class="navbtn" aria-pressed="false">Cart (<span id="cartCount">0</span>)</button>
+      <button id="viewHistory" class="navbtn" aria-pressed="false">My Bookings</button>
+    </nav>
+  </header>
+
+  <main id="app" class="container">
+    <section id="search" class="panel" aria-labelledby="searchTitle">
+      <h2 id="searchTitle">Find trips</h2>
+      <form id="searchForm">
+        <div class="row">
+          <label>From<input name="from" required placeholder="City or airport"></label>
+          <label>To<input name="to" required placeholder="City or airport"></label>
+        </div>
+        <div class="row">
+          <label>Date<input name="date" type="date" required></label>
+          <label>Passengers
+            <select name="passengers">
+              <option value="1">1</option><option>2</option><option>3</option><option>4</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Mode
+            <select name="mode">
+              <option value="flight">Flight</option>
+              <option value="train">Train</option>
+              <option value="bus">Bus</option>
+            </select>
+          </label>
+          <button class="btn" type="submit">Search</button>
+        </div>
+      </form>
+
+      <div id="results" aria-live="polite" class="results"></div>
+    </section>
+
+    <section id="cart" class="panel hidden" aria-labelledby="cartTitle">
+      <h2 id="cartTitle">Cart</h2>
+      <div id="cartList" class="list"></div>
+      <div class="cartSummary">
+        <div>Total: <strong id="total">$0</strong></div>
+        <button id="checkout" class="btn" disabled>Checkout</button>
+      </div>
+    </section>
+
+    <section id="checkoutPanel" class="panel hidden" aria-labelledby="checkoutTitle">
+      <h2 id="checkoutTitle">Checkout (demo)</h2>
+      <form id="checkoutForm">
+        <label>Name<input name="name" required></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Card (demo)<input name="card" inputmode="numeric" pattern="\d{12,19}" placeholder="4242 4242 4242 4242" required></label>
+        <div class="row">
+          <button class="btn" type="submit">Pay</button>
+          <button id="cancelCheckout" type="button" class="ghost">Cancel</button>
+        </div>
+        <div id="checkoutMsg" aria-live="polite" class="muted"></div>
+      </form>
+    </section>
+
+    <section id="history" class="panel hidden" aria-labelledby="histTitle">
+      <h2 id="histTitle">My Bookings</h2>
+      <div id="historyList" class="list"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <small>Demo only — no real payments. Works on mobile and desktop.</small>
+  </footer>
+
+  <script src="scripts/main.js" defer></script>
+</body>
+</html>
